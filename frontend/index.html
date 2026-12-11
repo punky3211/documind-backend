@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analizador Inteligente de Documentos con IA</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Librería PDF.js para extracción de texto en PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="logo">
+        <span class="logo-icon">📄✨</span>
+        <h1>DocuMind <span class="badge">IA</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Panel Izquierdo: Carga y Vista Previa -->
+    <section class="panel upload-panel">
+      <h2>📂 1. Carga y Extracción</h2>
+
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept=".pdf,.txt" hidden>
+        <div class="drop-content">
+          <span class="upload-icon">☁️</span>
+          <p>Arrastra tu documento aquí o <button type="button" id="browseBtn" class="link-btn">examina tus archivos</button></p>
+          <small>Formatos soportados: PDF y TXT</small>
+        </div>
+      </div>
+
+      <div id="fileInfo" class="file-info hidden">
+        <span id="fileName">documento.pdf</span>
+        <span id="fileSize" class="file-size">0 KB</span>
+      </div>
+
+      <div class="action-buttons">
+        <button id="analyzeBtn" class="btn btn-primary" disabled>🤖 Analizar Documento</button>
+        <button id="clearBtn" class="btn btn-danger" disabled>🗑️ Limpiar</button>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-header">
+          <h3>🔍 Vista Previa del Contenido</h3>
+          <span id="charCount">0 caracteres</span>
+        </div>
+        <textarea id="textPreview" readonly placeholder="Aquí aparecerá el texto extraído del documento..."></textarea>
+      </div>
+    </section>
+
+    <!-- Panel Derecho: Resultados de IA -->
+    <section class="panel results-panel">
+      <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p>Procesando documento con Inteligencia Artificial...</p>
+      </div>
+
+      <!-- Resumen e Ideas Principales -->
+      <div class="result-card">
+        <h2>📝 2. Resumen Ejecutivo e Ideas Principales</h2>
+        <div id="summaryOutput" class="output-content placeholder-text">
+          Carga un documento y presiona "Analizar Documento" para generar el resumen automático.
+        </div>
+      </div>
+
+      <!-- Palabras Clave y Datos Relevantes -->
+      <div class="result-card">
+        <h2>🏷️ 3. Información Relevante y Palabras Clave</h2>
+        <div class="entities-grid">
+          <div>
+            <h4>🔑 Palabras Clave</h4>
+            <div id="keywordsOutput" class="tags-container">
+              <span class="placeholder-text">Sin datos aún</span>
+            </div>
+          </div>
+          <div>
+            <h4>📅 Fechas, Nombres y Datos</h4>
+            <ul id="entitiesOutput" class="entities-list">
+              <li class="placeholder-text">Sin datos aún</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preguntas y Respuestas -->
+      <div class="result-card qa-card">
+        <h2>❓ 4. Preguntas sobre el Documento</h2>
+        <div id="chatHistory" class="chat-history">
+          <div class="chat-msg ai-msg">
+            Hola. Una vez que analices un documento, pregúntame cualquier detalle específico sobre su contenido.
+          </div>
+        </div>
+        <form id="qaForm" class="qa-form">
+          <input type="text" id="questionInput" placeholder="Ej. ¿Cuál es la fecha límite mencionada?" disabled required>
+          <button type="submit" id="askBtn" class="btn btn-primary" disabled>Preguntar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
